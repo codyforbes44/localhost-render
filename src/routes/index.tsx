@@ -9,9 +9,11 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { riskLevel, uniquenessScore } from "@/lib/audit/uniqueness";
 import { probeBattery, probeClipboard, probeGeolocation } from "@/lib/audit/permissions";
+import { downloadAuditPdf } from "@/lib/audit/pdf-report";
 import {
   ShieldAlert,
   RefreshCw,
+  Download,
   Globe,
   Cpu,
   Fingerprint,
