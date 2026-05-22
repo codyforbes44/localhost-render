@@ -107,6 +107,23 @@ function Index() {
               <RefreshCw className={`mr-2 h-4 w-4 ${status === "running" ? "animate-spin" : ""}`} />
               {status === "running" ? "Auditing…" : "Re-run audit"}
             </Button>
+            <Button
+              onClick={() => {
+                try {
+                  downloadAuditPdf(data);
+                  toast.success("PDF downloaded", { description: "Your audit report is saved locally." });
+                } catch (e) {
+                  toast.error("Could not generate PDF", { description: (e as Error).message });
+                }
+              }}
+              disabled={!ready}
+              size="sm"
+              variant="outline"
+              className="min-h-11"
+            >
+              <Download className="mr-2 h-4 w-4" />
+              Download PDF
+            </Button>
             <Badge
               variant={risk.tone === "high" ? "destructive" : risk.tone === "warn" ? "default" : "secondary"}
               className="px-3 py-1 text-xs"
